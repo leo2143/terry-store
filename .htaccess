@@ -1,0 +1,4 @@
+# Archivos del repositorio que no tienen que verse desde la web
+<FilesMatch "(\.(text|sql|md)$|^\.git|^config)">
+    Require all denied
+</FilesMatch>
