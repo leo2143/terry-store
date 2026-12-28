@@ -55,7 +55,7 @@ class Authentication
      *                   - >1: requiere rol "admin" o "superAdmin".
      *
      * @return bool Devuelve true si tiene permisos suficientes.
-     *              Redirige al login y devuelve false si no tiene permisos.
+     *              Si no los tiene, redirige al login y corta la ejecución.
      */
     public static function verify($level = 0): bool
     {
@@ -71,17 +71,27 @@ class Authentication
                 ) {
                     return true;
                 } else {
-                    header("Location: /terry-store/admin/index.php?page=login");
-                    return false;
+                    self::redirectToLogin();
                 }
             } else {
                 return true;
             }
         } else {
-            header("Location: /terry-store/admin/index.php?page=login");
-            return false;
+            self::redirectToLogin();
         }
     }
+
+    /**
+     * Redirige al login y corta la ejecución, para que la página protegida no se llegue a mostrar.
+     * Calcula la carpeta base para que funcione tanto en la raíz del dominio como en una subcarpeta.
+     */
+    public static function redirectToLogin(): never
+    {
+        $base = preg_replace('#(/admin(/actions)?)?/[^/]+$#', '', $_SERVER['SCRIPT_NAME']);
+        header("Location: $base/admin/index.php?page=login");
+        exit;
+    }
+
     /**
      * Verifica si el usuario tiene el rol de administrador.
      *

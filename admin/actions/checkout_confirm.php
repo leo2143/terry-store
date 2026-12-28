@@ -24,10 +24,6 @@ try {
         // Procesar el checkout
         $checkoutSuccess = Checkout::insert_checkout_data($purchaseData, $cartItems);
 
-        echo "<pre>";
-        echo $checkoutSuccess;
-        echo "<pre/>";
-
         if ($checkoutSuccess) {
             // Limpiar Cart solo si la compra fue exitosa
             Cart::clearItem();
@@ -39,7 +35,7 @@ try {
         }
     } else {
         Alert::add_Alert('warning', "Su sesión expiró. Por favor, ingrese nuevamente");
-        header('Location: /index.php?page=login');
+        Authentication::redirectToLogin();
     }
 } catch (Exception $e) {
     Alert::add_Alert('danger', "No se pudo finalizar la compra. Por favor, intente nuevamente.");
