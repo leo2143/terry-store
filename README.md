@@ -56,5 +56,10 @@ El sitio fue desarrollado con una estructura responsive, accesible desde disposi
 
 ---
 
+## 🚀 Publicación en un hosting
 
+1. Crear una base MySQL y cargar las tablas y los datos de `scripts.text` (sin las líneas `CREATE DATABASE` y `USE`). Antes de publicar, cambiar las contraseñas de los usuarios administradores: las de ese archivo son públicas.
+2. Subir el proyecto a la carpeta pública del hosting (`htdocs` en InfinityFree).
+3. Copiar `config.example.php` como `config.php` en esa carpeta y completarlo con los datos de la base.
 
+En desarrollo local no hace falta `config.php`: se usa `root` sin contraseña en `localhost`.
