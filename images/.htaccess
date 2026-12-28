@@ -1,0 +1,4 @@
+# Acá se guardan las imágenes que suben los visitantes: nunca ejecutar código
+<FilesMatch "\.(php|phtml|phar|php[0-9])">
+    Require all denied
+</FilesMatch>

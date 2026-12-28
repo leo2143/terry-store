@@ -2,7 +2,12 @@
 
 $productId = $_GET["id"] ?? 0;
 
-$item = Equipment::getByid($productId);
+$item = Equipment::getById((int) $productId);
+if (!$item) {
+  require __DIR__ . "/404.php";
+  return;
+}
+$productId = $item->getId();
 $comments = Comment::getByEquipmentId($productId);
 
 
@@ -117,13 +122,13 @@ $comments = Comment::getByEquipmentId($productId);
 
           <div class="opinions-title d-flex align-items-center gap-5">
 
-            <img src="images/icons/<?= $comment->getProfileImage(); ?>" alt=<?= $comment->getProfileImage(); ?> class="rounded-circle" height="120">
+            <img src="images/<?= $comment->getProfileImage() ? "icons/" . htmlspecialchars($comment->getProfileImage()) : "traveler-icon.png"; ?>" alt="Foto de <?= htmlspecialchars($comment->getUserName()); ?>" class="rounded-circle" height="120">
           </div>
           <div class="opinions-text ps-lg-5 d-flex flex-column">
-            <h3><?= $comment->getUserName(); ?></h3>
+            <h3><?= htmlspecialchars($comment->getUserName()); ?></h3>
 
             <p>
-              <?= $comment->getContent(); ?>
+              <?= htmlspecialchars($comment->getContent()); ?>
             </p>
 
             <div class="opinions-stars-container d-flex gap-3">
@@ -139,6 +144,7 @@ $comments = Comment::getByEquipmentId($productId);
   </div>
   <div class="row justify-content-center mt-5">
     <div class="col-12">
+      <?= Alert::get_alerts(); ?>
       <div class=" bg-secondary-light-20 border-0 p-4 shadow-sm">
         <h3 class=" mb-3">Deja tu comentario</h3>
         <form action="admin/actions/admin_comments_acc.php" method="post" enctype="multipart/form-data">

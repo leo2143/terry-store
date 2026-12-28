@@ -31,12 +31,12 @@ $comments = Comment::getAll();
 
                     <tr>
                         <td>
-                            <img src="../images/icons/<?= $comment->getProfileImage() ?>" alt="avatar usuario" width="120">
+                            <img src="../images/<?= $comment->getProfileImage() ? "icons/" . htmlspecialchars($comment->getProfileImage()) : "traveler-icon.png" ?>" alt="avatar usuario" width="120">
                         </td>
-                        <td><?= $comment->getUserName() ?></td>
-                        <td><?= $comment->getContent() ?></td>
+                        <td><?= htmlspecialchars($comment->getUserName()) ?></td>
+                        <td><?= htmlspecialchars($comment->getContent()) ?></td>
                         <td><?= $comment->getRating() ?></td>
-                        <td><?= date("Y/m/d", $comment->getCreateAt()) ?></td>
+                        <td><?= date("Y/m/d", strtotime($comment->getCreateAt())) ?></td>
 
                         <td>
                             <div class="d-flex align-items-center justify-content-end gap-3">

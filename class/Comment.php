@@ -11,7 +11,7 @@ class Comment
 
     private $rating;
 
-    private $createAt;
+    private $created_at;
 
     private $profile_image;
 
@@ -129,6 +129,18 @@ class Comment
         (new Connection())->insertBuilder($query, $params);
     }
 
+    /**
+     * Borra del disco una imagen de perfil, salvo que otro comentario todavía la use.
+     */
+    public static function deleteUnusedImage(string $image): void
+    {
+        $inUse = (new Connection())->selectBuilder("SELECT id FROM comments WHERE profile_image = :image LIMIT 1", self::class, ["image" => $image]);
+
+        if (!$inUse) {
+            Images::deleteImage(__DIR__ . "/../images/icons/" . basename($image));
+        }
+    }
+
 
     /**
      * Get the value of id
@@ -215,7 +227,7 @@ class Comment
      */
     public function getCreateAt()
     {
-        return $this->createAt;
+        return $this->created_at;
     }
 
     /**
@@ -225,7 +237,7 @@ class Comment
      */
     public function setCreateAt($createAt)
     {
-        $this->createAt = $createAt;
+        $this->created_at = $createAt;
 
         return $this;
     }
