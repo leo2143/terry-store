@@ -22,7 +22,7 @@ class cart
                 "product" => $itemData->getName(),
                 "image" => $itemData->getImage(),
                 "price" => $itemData->getPrice(),
-                "quantity" => $quantity,
+                "quantity" => max(1, $quantity),
             ];
         }
     }
@@ -93,7 +93,7 @@ class cart
 
         foreach ($items as $key => $value) {
             if (isset($_SESSION["cart"][$key])) {
-                $_SESSION["cart"][$key]["quantity"] = $value;
+                $_SESSION["cart"][$key]["quantity"] = max(1, (int) $value);
             }
         }
     }

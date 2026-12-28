@@ -20,10 +20,10 @@ Authentication::verify($vista->getRestricted());
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link rel="manifest" href="favicon/site.webmanifest">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial Antiqua:wght@400&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB Garamond:wght@400&display=swap" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -59,11 +59,11 @@ Authentication::verify($vista->getRestricted());
 
           <ul class="navbar-nav">
             <li class="nav-item"><a class="nav-link" href="index.php?page=cart">Carrito</a></li>
-            <li class="nav-item <?= isset($userData) && ($userData["role"] === "admin" || $userData["role"] === "superAdmin") ? "" : "d-none" ?>">
+            <li class="nav-item <?= $userData && ($userData["role"] === "admin" || $userData["role"] === "superAdmin") ? "" : "d-none" ?>">
               <a class="nav-link" href="admin/index.php">Admin</a>
             </li>
             <li class="nav-item <?= $userData ? "" : "d-none" ?>">
-              <a class="nav-link" href="index.php?page=user-panel">👤 <?= $userData["full_name"] ?></a>
+              <a class="nav-link" href="index.php?page=user-panel">👤 <?= $userData["full_name"] ?? "" ?></a>
             </li>
             <li class="nav-item <?= !$userData ? "" : "d-none" ?>">
               <a class="nav-link" href="admin/index.php?page=login">Login</a>
@@ -89,11 +89,11 @@ Authentication::verify($vista->getRestricted());
               <li class="nav-item"><a class="nav-link" href="index.php?page=equipments&item=shield">Escudos</a></li>
               <li class="nav-item"><a class="nav-link" href="index.php?page=alumno">Alumno</a></li>
               <li class="nav-item"><a class="nav-link" href="index.php?page=cart">Carrito</a></li>
-              <li class="nav-item <?= isset($userData) && ($userData["role"] === "admin" || $userData["role"] === "superAdmin") ? "" : "d-none" ?>">
+              <li class="nav-item <?= $userData && ($userData["role"] === "admin" || $userData["role"] === "superAdmin") ? "" : "d-none" ?>">
                 <a class="nav-link" href="admin/index.php">Admin</a>
               </li>
               <li class="nav-item <?= $userData ? "" : "d-none" ?>">
-                <a class="nav-link" href="#">👤 <?= $userData["full_name"] ?></a>
+                <a class="nav-link" href="#">👤 <?= $userData["full_name"] ?? "" ?></a>
               </li>
               <li class="nav-item <?= !$userData ? "" : "d-none" ?>">
                 <a class="nav-link" href="index.php?page=user-panel">Login</a>
@@ -116,7 +116,8 @@ Authentication::verify($vista->getRestricted());
 
     <?PHP
 
-    require_once "pages/{$vista->getName()}.php";
+    $pageFile = __DIR__ . "/pages/{$vista->getName()}.php";
+    require_once is_file($pageFile) ? $pageFile : __DIR__ . "/pages/404.php";
 
     ?>
 
