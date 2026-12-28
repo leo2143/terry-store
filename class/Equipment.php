@@ -3,6 +3,8 @@
 class Equipment
 {
     private  $id;
+    private  $category_id;
+    private  $rarity_id;
     private  $name;
     private  $type;
     private  Categories $category;
@@ -108,6 +110,11 @@ class Equipment
     {
         $params = ["id" => $id];
 
+        // Se borra a mano lo relacionado porque el hosting gratuito no aplica claves foráneas (ON DELETE CASCADE)
+        foreach (["comments", "equipment_features", "equipment_purchase_items"] as $table) {
+            (new Connection())->insertBuilder("DELETE FROM $table WHERE equipment_id = :id", $params);
+        }
+
         $query = "DELETE FROM equipments WHERE id = :id";
 
         (new Connection())->insertBuilder($query, $params);
@@ -143,11 +150,9 @@ class Equipment
 
         $result = (new Connection())->selectBuilder($query, self::class, $params, true);
 
-        $catalogo = self::buildEquipmentClasses($result->fetch());
+        $equipmentData = $result->fetch();
 
-
-
-        return $catalogo ?? null;
+        return $equipmentData ? self::buildEquipmentClasses($equipmentData) : null;
     }
 
     /**

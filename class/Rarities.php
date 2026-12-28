@@ -78,6 +78,11 @@ class Rarities
     {
         $params = ["id" => $id];
 
+        // El hosting gratuito no aplica claves foráneas, así que se controla acá que no esté en uso
+        if ((new Connection())->selectBuilder("SELECT id FROM equipments WHERE rarity_id = :id LIMIT 1", stdClass::class, $params)) {
+            throw new Exception("Hay equipamientos que todavía la usan");
+        }
+
         $query = "DELETE FROM rarities WHERE id = :id";
 
         (new Connection())->insertBuilder($query, $params);
