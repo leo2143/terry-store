@@ -20,7 +20,7 @@ if ($commentId != 0) {
           <div class="mb-3">
             <label for="username" class="form-label text-light">Nombre</label>
             <input type="text" class="form-control form-control-custom" id="username" name="username"
-              value="<?= isset($comment) ? $comment->getUsername() : ""; ?>"
+              value="<?= isset($comment) ? htmlspecialchars($comment->getUsername()) : ""; ?>"
               placeholder="Link, Zelda, tú mismo…" required>
           </div>
 
@@ -40,14 +40,14 @@ if ($commentId != 0) {
           <div class="mb-3">
             <label for="content" class="form-label text-light">Tu reseña</label>
             <textarea class="form-control form-control-custom" id="content" name="content" rows="4"
-              placeholder="¡Escribe tu experiencia con Terry!" required><?= isset($comment) ? $comment->getContent() : ""; ?></textarea>
+              placeholder="¡Escribe tu experiencia con Terry!" required><?= isset($comment) ? htmlspecialchars($comment->getContent()) : ""; ?></textarea>
           </div>
 
           <div class="mb-3 custom-file-upload">
             <?php if ($comment && $comment->getProfileImage()): ?>
               <label for="image" class="form-label text-light">Imagen actual</label>
               <input type="hidden" name="image" value="<?= $comment->getProfileImage(); ?>">
-              <img src="../images/icons/<?= $comment->getProfileImage(); ?>" alt="foto perfil de <?= $comment->getUsername(); ?>" class="img-fluid mb-2">
+              <img src="../images/icons/<?= $comment->getProfileImage(); ?>" alt="foto perfil de <?= htmlspecialchars($comment->getUsername()); ?>" class="img-fluid mb-2">
             <?php endif; ?>
             <label for="image" class="btn btn-upload w-100 rounded-2">Subir imagen</label>
             <input type="file" id="image" name="image" accept="image/*">

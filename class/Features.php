@@ -80,6 +80,7 @@ class Features
     {
 
         $params = ["id" => $id];
+        (new Connection())->insertBuilder("DELETE FROM equipment_features WHERE feature_id = :id", $params);
         $query = "DELETE FROM features WHERE id = :id";
 
         (new Connection())->insertBuilder($query,  $params);

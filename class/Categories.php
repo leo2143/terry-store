@@ -75,6 +75,11 @@ class Categories
     {
         $params = ["id" => $id];
 
+        // El hosting gratuito no aplica claves foráneas, así que se controla acá que no esté en uso
+        if ((new Connection())->selectBuilder("SELECT id FROM equipments WHERE category_id = :id LIMIT 1", stdClass::class, $params)) {
+            throw new Exception("Hay equipamientos que todavía la usan");
+        }
+
         $query = "DELETE FROM categories WHERE id = :id";
 
         (new Connection())->insertBuilder($query, $params);

@@ -1,6 +1,8 @@
 <?PHP
 require_once '../../functions/Autoload.php';
 
+Authentication::verify(2);
+
 
 $postData = $_POST;
 
@@ -17,10 +19,12 @@ try {
             $redirectTranslate = "el equipamiento";
 
             $equipment = Equipment::getById($id);
-            Equipment::delete($id);
             $comments = Comment::getByEquipmentId($equipment->getId());
+            Equipment::delete($id);
             foreach ($comments as $comment) {
-                Images::deleteImage("../../images/icons/" . $comment->getProfileImage());
+                if ($comment->getProfileImage()) {
+                    Comment::deleteUnusedImage($comment->getProfileImage());
+                }
             }
             Images::deleteImage("../../images/items/" . $equipment->getImage());
 
@@ -47,8 +51,9 @@ try {
             $redirectTranslate = "el comentario";
             $comment = Comment::getById($id);
             Comment::delete($id);
-            Images::deleteImage("../../images/icons/" . $comment->getProfileImage());
-
+            if ($comment->getProfileImage()) {
+                Comment::deleteUnusedImage($comment->getProfileImage());
+            }
 
             break;
         default:
@@ -58,6 +63,9 @@ try {
     // Alert::add_alert("danger", message: "Ocurrió un error al intentar eliminar " . $redirectTranslate . ": " . $e->getMessage());
 
     Alert::add_alert("danger", message: "Ocurrio un error al intentar eliminar " . $redirectTranslate);
+    return header('Location: ../index.php?page=admin_' . $redirectTo);
+
+    
 }
 Alert::add_alert("success", message: "Se elimino correctamente " . $redirectTranslate);
 

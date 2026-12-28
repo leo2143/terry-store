@@ -6,12 +6,16 @@
  */
 class Connection
 {
-    private const DB_SERVER = "localhost";
-    private const DB_USER = "root";
-    private const DB_PASS = "root";
-    private const DB_NAME = "terry_store";
-    private const DB_DSN = "mysql:host=" . self::DB_SERVER . ";dbname=" . self::DB_NAME .  ";charset=utf8mb4";
-
+    /**
+     * Credenciales para desarrollo local. En el hosting se reemplazan con las de `config.php`
+     * (ver `config.example.php`), que no se sube al repositorio.
+     */
+    private const LOCAL_CONFIG = [
+        "db_server" => "localhost",
+        "db_user" => "root",
+        "db_pass" => "",
+        "db_name" => "terry_store",
+    ];
 
     private static ?PDO $db = null;
     /**
@@ -24,7 +28,11 @@ class Connection
     public static function createConnection()
     {
         try {
-            self::$db = new PDO(self::DB_DSN, self::DB_USER, self::DB_PASS);
+            $configFile = __DIR__ . "/../config.php";
+            $config = array_merge(self::LOCAL_CONFIG, file_exists($configFile) ? require $configFile : []);
+
+            $dsn = "mysql:host={$config['db_server']};dbname={$config['db_name']};charset=utf8mb4";
+            self::$db = new PDO($dsn, $config['db_user'], $config['db_pass']);
         } catch (Exception $e) {
             die("hubo un error al conectarse con la base de datos");
         }
@@ -40,7 +48,9 @@ class Connection
 
     public static function getConnection(): PDO
     {
-        self::createConnection();
+        if (self::$db === null) {
+            self::createConnection();
+        }
         return self::$db;
     }
 

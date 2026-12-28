@@ -1,6 +1,8 @@
 <?PHP
 require_once '../../functions/Autoload.php';
 
+Authentication::verify(2);
+
 
 
 $postData = $_POST;
@@ -16,7 +18,7 @@ $description = $_POST['description'];
 $price = (float) $_POST['price'];
 $dateAdded = date('Y-m-d');
 $features = $_POST["features"] ?? [];
-$isEdit = false;
+$isEdit = isset($postData['id']) && is_numeric($postData['id']);
 
 
 try {
@@ -72,6 +74,6 @@ try {
         }
     }
 } catch (Exception $e) {
-    Alert::add_alert("danger", message: "Ocurrio un error al " . $isEdit ? "actualizar" : "crear" . " el equipamiento");
+    Alert::add_alert("danger", message: "Ocurrio un error al " . ($isEdit ? "actualizar" : "crear") . " el equipamiento");
 }
 header('Location: ../index.php?page=admin_equipments');

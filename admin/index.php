@@ -8,9 +8,10 @@ $section = isset($_GET["page"]) ? $_GET["page"] : "dashboard";
 $vista = View::view_validation($section);
 
 $userData = $_SESSION['loggedIn'] ?? false;
+
 Authentication::verify($vista->getRestricted());
 
-
+$isAdmin = Authentication::isAdmin();
 
 ?>
 
@@ -20,10 +21,10 @@ Authentication::verify($vista->getRestricted());
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="manifest" href="../favicon/site.webmanifest">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial Antiqua:wght@400&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB Garamond:wght@400&display=swap" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -50,7 +51,7 @@ Authentication::verify($vista->getRestricted());
                 <!-- Navbar desktop -->
                 <div class="collapse navbar-collapse justify-content-between d-none d-lg-flex">
                     <ul class="navbar-nav">
-                        <?php if ($userData) { ?>
+                        <?php if ($userData && $isAdmin) { ?>
                             <li class="nav-item"><a class="nav-link" href="index.php">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="index.php?page=admin_equipments">Admin equipamientos</a></li>
                             <li class="nav-item"><a class="nav-link" href="index.php?page=admin_comments">Admin comentarios</a></li>
@@ -82,7 +83,7 @@ Authentication::verify($vista->getRestricted());
                     </div>
                     <div class="offcanvas-body">
                         <ul class="navbar-nav">
-                            <?php if ($userData) { ?>
+                            <?php if ($userData && $isAdmin) { ?>
                                 <li class="nav-item"><a class="nav-link" href="index.php">Dashboard</a></li>
                                 <li class="nav-item"><a class="nav-link" href="index.php?page=admin_equipments">Admin equipamientos</a></li>
                                 <li class="nav-item"><a class="nav-link" href="index.php?page=admin_comments">Admin comentarios</a></li>
@@ -113,7 +114,8 @@ Authentication::verify($vista->getRestricted());
 
         <?PHP
 
-        require_once "pages/{$vista->getName()}.php";
+        $pageFile = __DIR__ . "/pages/{$vista->getName()}.php";
+        require_once is_file($pageFile) ? $pageFile : __DIR__ . "/pages/404.php";
 
         ?>
 
@@ -149,9 +151,9 @@ Authentication::verify($vista->getRestricted());
                 <div class="col-12 col-md-4">
                     <h2 class="h4 text-uppercase text-sheika-style">Secciones</h2>
                     <ul class="list-unstyled">
-                        <li><a href="index.php?page=about-terry" class="text-light text-decoration-none">Sobre Terry</a></li>
-                        <li><a href="index.php?page=alumno" class="text-light text-decoration-none">Alumno</a></li>
-                        <li><a href="index.php?page=about-terry#Faq" class="text-light text-decoration-none">Preguntas frecuentes</a></li>
+                        <li><a href="../index.php?page=about-terry" class="text-light text-decoration-none">Sobre Terry</a></li>
+                        <li><a href="../index.php?page=alumno" class="text-light text-decoration-none">Alumno</a></li>
+                        <li><a href="../index.php?page=about-terry#Faq" class="text-light text-decoration-none">Preguntas frecuentes</a></li>
                     </ul>
                 </div>
 
